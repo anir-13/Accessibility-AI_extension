@@ -1,0 +1,123 @@
+/* AccessibilityAI – Content Styles (MV3-safe, class-based)
+   Classes expected on <html>:
+     - a11y-dyslexia
+     - a11y-adhd
+     - a11y-lowvision
+*/
+
+/* ========== Dyslexia Mode ========== */
+html.a11y-dyslexia body {
+  /* Uses OpenDyslexic if your content script injected the <link>; falls back gracefully */
+  font-family: 'OpenDyslexic', Arial, sans-serif !important;
+  letter-spacing: 0.02em !important;
+  word-spacing: 0.05em !important;
+  line-height: 1.6 !important;
+  font-weight: 500 !important;
+}
+
+/* Improve readability on common text containers */
+html.a11y-dyslexia p,
+html.a11y-dyslexia li,
+html.a11y-dyslexia a,
+html.a11y-dyslexia span,
+html.a11y-dyslexia div {
+  word-break: break-word;
+}
+
+/* Optional: subtle hover background for elements we allow TTS on */
+html.a11y-dyslexia [data-tts-enabled]:hover {
+  background: rgba(102, 126, 234, 0.1) !important;
+  padding: 2px 4px !important;
+  border-radius: 3px !important;
+}
+
+/* Spoken text highlight (kept in sync with JS constant) */
+.a11y-speak-highlight {
+  background: rgba(255, 223, 93, 0.6) !important;
+  outline: 2px solid #ffbf00 !important;
+}
+
+/* ========== ADHD Mode ========== */
+/* Reduce motion/transitions globally when enabled */
+html.a11y-adhd *,
+html.a11y-adhd *::before,
+html.a11y-adhd *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* Strong, consistent focus ring */
+html.a11y-adhd :focus {
+  outline: 3px solid #ffcc00 !important;
+  outline-offset: 2px !important;
+}
+
+/* De-emphasise typical distractors (heuristic) */
+html.a11y-adhd .banner,
+html.a11y-adhd .popup,
+html.a11y-adhd .modal,
+html.a11y-adhd [class*="ad"],
+html.a11y-adhd [id*="ad"],
+html.a11y-adhd [class*="sidebar"] {
+  filter: blur(2px) grayscale(80%) !important;
+  pointer-events: none !important;
+}
+
+/* Optional: gentle main-area framing if page uses semantic containers */
+html.a11y-adhd .main,
+html.a11y-adhd [role="main"],
+html.a11y-adhd main,
+html.a11y-adhd article {
+  background: rgba(102, 126, 234, 0.05) !important;
+  border: 2px solid rgba(102, 126, 234, 0.2) !important;
+  border-radius: 8px !important;
+  padding: 20px !important;
+  margin: 10px !important;
+}
+
+/* ========== Low Vision Mode ========== */
+/* Bump base text size and improve contrast without over-altering media */
+html.a11y-lowvision body {
+  font-size: 120% !important;
+  background-color: #fdf6e3 !important; /* soft, light background */
+  color: #000 !important;
+}
+
+/* Slightly increase perceived contrast on media; avoid global page filter */
+html.a11y-lowvision img,
+html.a11y-lowvision video,
+html.a11y-lowvision canvas {
+  filter: contrast(1.15) saturate(1.05) !important;
+}
+
+/* Link affordance */
+html.a11y-lowvision a {
+  text-decoration: underline !important;
+  text-decoration-thickness: 2px !important;
+}
+
+/* Larger, high-contrast controls */
+html.a11y-lowvision button {
+  border: 3px solid #000 !important;
+  background: #fff !important;
+  color: #000 !important;
+  min-height: 44px !important; /* touch target */
+  font-size: 16px !important;
+}
+
+html.a11y-lowvision input,
+html.a11y-lowvision textarea,
+html.a11y-lowvision select {
+  border: 2px solid #000 !important;
+  font-size: 16px !important;
+  padding: 12px !important;
+  background: #fff !important;
+  color: #000 !important;
+}
+
+/* Clear focus indicators for low vision as well */
+html.a11y-lowvision :focus {
+  outline: 3px solid #000 !important;
+  outline-offset: 2px !important;
+}
